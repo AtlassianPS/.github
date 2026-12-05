@@ -54,6 +54,12 @@
       "automerge": false
     },
     {
+      "description": "An action runs only in the workflows, so the required checks show whether its major update breaks them",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "automerge": true
+    },
+    {
       "description": "A required module ships with the published module, so its update makes a patch release, and Release Intent wants a changelog label with it. Merging publishes that release, which needs the maintainer. The branch prefix keeps it out of a branch with build updates, whose labels would be added to its own and leave two release labels",
       "matchDepTypes": ["runtime"],
       "labels": ["dependencies", "release:patch", "changelog:changed"],
