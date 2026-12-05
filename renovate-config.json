@@ -32,9 +32,27 @@
       "datasourceTemplate": "nuget",
       "registryUrlTemplate": "https://www.powershellgallery.com/api/v2/",
       "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "description": "Test scripts' #requires ranges, such as Pester's. Each update raises the minimum to the version CI tests with, and a major update moves the maximum to the end of the new major, so an older checkout can still run its tests with a newer release of the same major",
+      "managerFilePatterns": ["/\\.ps1$/"],
+      "matchStrings": [
+        "ModuleName\\s*=\\s*['\"](?<depName>[^'\"]+)['\"]\\s*;\\s*ModuleVersion\\s*=\\s*['\"](?<currentValue>[^'\"]+)['\"]\\s*;\\s*MaximumVersion\\s*=\\s*['\"]\\d+\\.999['\"]"
+      ],
+      "autoReplaceStringTemplate": "ModuleName = \"{{{depName}}}\"; ModuleVersion = \"{{{newValue}}}\"; MaximumVersion = \"{{{newMajor}}}.999\"",
+      "depTypeTemplate": "build",
+      "datasourceTemplate": "nuget",
+      "registryUrlTemplate": "https://www.powershellgallery.com/api/v2/",
+      "versioningTemplate": "loose"
     }
   ],
   "packageRules": [
+    {
+      "description": "A major update may need code changes that the tests don't reveal, so it waits for the maintainer",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
     {
       "description": "A required module ships with the published module, so its update makes a patch release, and Release Intent wants a changelog label with it. Merging publishes that release, which needs the maintainer. The branch prefix keeps it out of a branch with build updates, whose labels would be added to its own and leave two release labels",
       "matchDepTypes": ["runtime"],
