@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate settings shared by the AtlassianPS repositories. Extend with github>AtlassianPS/.github:renovate-config",
+  "extends": ["config:best-practices", ":semanticCommits"],
+  "minimumReleaseAge": "3 days",
+  "automerge": true,
+  "automergeStrategy": "squash",
+  "labels": ["dependencies", "release:none"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "PowerShell Gallery modules that build and test a module. NuGet versioning reads a bare version as a minimum and would never propose an update, but RequiredVersion is exact. Loose versioning also accepts four-part module versions",
+      "managerFilePatterns": ["/(^|/)Tools/build\\.requirements\\.psd1$/"],
+      "matchStrings": [
+        "ModuleName\\s*=\\s*['\"](?<depName>[^'\"]+)['\"]\\s*;\\s*RequiredVersion\\s*=\\s*['\"](?<currentValue>[^'\"]+)['\"]"
+      ],
+      "depTypeTemplate": "build",
+      "datasourceTemplate": "nuget",
+      "registryUrlTemplate": "https://www.powershellgallery.com/api/v2/",
+      "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "description": "PowerShell Gallery modules a module manifest requires, which install with the published module. The first expression narrows the file to its RequiredModules list",
+      "managerFilePatterns": ["/\\.psd1$/"],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "RequiredModules\\s*=\\s*@\\([^)]*\\)",
+        "ModuleName\\s*=\\s*['\"](?<depName>[^'\"]+)['\"]\\s*;\\s*RequiredVersion\\s*=\\s*['\"](?<currentValue>[^'\"]+)['\"]"
+      ],
+      "depTypeTemplate": "runtime",
+      "datasourceTemplate": "nuget",
+      "registryUrlTemplate": "https://www.powershellgallery.com/api/v2/",
+      "versioningTemplate": "loose"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "A required module ships with the published module, so its update makes a patch release, and Release Intent wants a changelog label with it. Merging publishes that release, which needs the maintainer",
+      "matchDepTypes": ["runtime"],
+      "labels": ["dependencies", "release:patch", "changelog:changed"],
+      "automerge": false
+    }
+  ]
+}
