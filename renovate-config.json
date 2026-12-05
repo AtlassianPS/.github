@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Renovate settings shared by the AtlassianPS repositories. Extend with github>AtlassianPS/.github:renovate-config",
-  "extends": ["config:best-practices", ":semanticCommits"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":semanticCommits"],
   "minimumReleaseAge": "3 days",
   "automerge": true,
   "automergeStrategy": "squash",
@@ -36,9 +36,10 @@
   ],
   "packageRules": [
     {
-      "description": "A required module ships with the published module, so its update makes a patch release, and Release Intent wants a changelog label with it. Merging publishes that release, which needs the maintainer",
+      "description": "A required module ships with the published module, so its update makes a patch release, and Release Intent wants a changelog label with it. Merging publishes that release, which needs the maintainer. The branch prefix keeps it out of a branch with build updates, whose labels would be added to its own and leave two release labels",
       "matchDepTypes": ["runtime"],
       "labels": ["dependencies", "release:patch", "changelog:changed"],
+      "additionalBranchPrefix": "runtime-",
       "automerge": false
     }
   ]
