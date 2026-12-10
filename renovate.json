@@ -15,8 +15,8 @@
   ],
   "packageRules": [
     {
-      "description": "The dependency updater runs on a schedule, not in pull requests, so green checks say nothing about updates to its actions",
-      "matchFileNames": [".github/workflows/update-powershell-dependencies.yml"],
+      "description": "The required check runs neither the scheduled dependency updater nor the shared composite action, so green checks say nothing about updates to them",
+      "matchFileNames": [".github/workflows/update-powershell-dependencies.yml", "actions/**"],
       "automerge": false
     }
   ]
