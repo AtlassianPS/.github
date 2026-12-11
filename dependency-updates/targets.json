@@ -1,12 +1,1 @@
-[
-  {
-    "repository": "JiraAgilePS",
-    "module": "JiraAgilePS",
-    "labels": "dependencies,release:none"
-  },
-  {
-    "repository": "JiraPS",
-    "module": "JiraPS",
-    "labels": "dependencies,release:none"
-  }
-]
+[]
