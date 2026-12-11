@@ -1,22 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>AtlassianPS/.github:renovate-config"],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "CI installs its test modules from the PowerShell Gallery at exact versions. Pester shares a pull request with the test script's #requires range",
-      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
-      "matchStrings": ["Install-Module (?<depName>\\S+) -RequiredVersion (?<currentValue>\\S+)"],
-      "depTypeTemplate": "build",
-      "datasourceTemplate": "nuget",
-      "registryUrlTemplate": "https://www.powershellgallery.com/api/v2/",
-      "versioningTemplate": "loose"
-    }
-  ],
   "packageRules": [
     {
-      "description": "The required check runs neither the scheduled dependency updater nor the shared composite action, so green checks say nothing about updates to them",
-      "matchFileNames": [".github/workflows/update-powershell-dependencies.yml", "actions/**"],
+      "description": "The required check doesn't run the shared composite action, so green checks say nothing about updates to it",
+      "matchFileNames": ["actions/**"],
       "automerge": false
     }
   ]

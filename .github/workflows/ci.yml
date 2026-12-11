@@ -21,18 +21,3 @@ jobs:
         run: |
           bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/914e7df21a07ef503a81201c76d2b11c789d3fca/scripts/download-actionlint.bash) 1.7.12
           ./actionlint -color
-
-      - name: Install test dependencies
-        shell: pwsh
-        run: |
-          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
-          Install-Module Pester -RequiredVersion 6.3.0 -Scope CurrentUser -Force
-          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
-
-      - name: Analyze controller
-        shell: pwsh
-        run: Invoke-ScriptAnalyzer dependency-updates -Recurse -Severity Warning,Error -EnableExit
-
-      - name: Test controller
-        shell: pwsh
-        run: Invoke-Pester dependency-updates/Tests -CI
