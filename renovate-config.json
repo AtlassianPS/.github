@@ -67,7 +67,7 @@
       "automerge": false
     },
     {
-      "description": "The required checks don't run these: releases, integration tests and Copilot's setup run outside pull requests, and Standards' pull request CI runs released copies of its composite actions. Green checks say nothing about updates to them",
+      "description": "The required checks don't run most of these: releases, integration tests and Copilot's setup run outside pull requests, and Standards' composite actions other than setup-powershell and validate-release-intent run only in a release. Green checks say nothing about updates to them",
       "matchFileNames": [
         ".github/workflows/alpha_release.yml",
         ".github/workflows/continuous_release.yml",
@@ -84,7 +84,7 @@
       "automerge": false
     },
     {
-      "description": "A module pins AtlassianPS.Standards in its workflows and in its build requirements, at the same release, so their updates share one pull request. It waits for the maintainer, who checks that both moved: the GitHub tag and the Gallery release can clear the release-age wait on different days, and the release workflow it moves runs only in a release. In Standards itself, the references in module_ci.yml move together with build-release-notes, which also runs only in a release",
+      "description": "A module pins AtlassianPS.Standards in its workflows and in its build requirements, at the same release, so their updates share one pull request. It waits for the maintainer, who checks that both moved: the GitHub tag and the Gallery release can clear the release-age wait on different days, and the release workflow it moves runs only in a release",
       "matchPackageNames": ["AtlassianPS/AtlassianPS.Standards", "AtlassianPS.Standards"],
       "groupName": "AtlassianPS.Standards",
       "automerge": false
