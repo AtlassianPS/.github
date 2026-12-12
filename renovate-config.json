@@ -67,7 +67,7 @@
       "automerge": false
     },
     {
-      "description": "The required checks don't run these: releases, integration tests and Copilot's setup run outside pull requests, and most of Standards' composite actions run only in a release. Green checks say nothing about updates to them",
+      "description": "The required checks don't run most of these: releases, integration tests and Copilot's setup run outside pull requests, and Standards' composite actions other than setup-powershell run only in a release. Green checks say nothing about updates to them",
       "matchFileNames": [
         ".github/workflows/alpha_release.yml",
         ".github/workflows/continuous_release.yml",
