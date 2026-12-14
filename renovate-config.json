@@ -49,6 +49,11 @@
   ],
   "packageRules": [
     {
+      "description": "AtlassianPS publishes these itself, so waiting for others to find a broken release adds nothing: the actions and workflows of its repositories, and its modules on the Gallery",
+      "matchPackageNames": ["AtlassianPS/**", "AtlassianPS.*", "ConfluencePS", "JiraAgilePS", "JiraPS"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "A major update may need code changes that the tests don't reveal, so it waits for the maintainer",
       "matchUpdateTypes": ["major"],
       "automerge": false
@@ -84,7 +89,7 @@
       "automerge": false
     },
     {
-      "description": "A module pins AtlassianPS.Standards in its workflows and in its build requirements, at the same release, so their updates share one pull request. It waits for the maintainer, who checks that both moved: the GitHub tag and the Gallery release can clear the release-age wait on different days, and the release workflow it moves runs only in a release",
+      "description": "A module pins AtlassianPS.Standards in its workflows and in its build requirements, at the same release, so their updates share one pull request. It waits for the maintainer, who checks that both moved: a release creates the GitHub tag before it publishes to the Gallery, so a Renovate run in between sees only the tag, and the release workflow it moves runs only in a release",
       "matchPackageNames": ["AtlassianPS/AtlassianPS.Standards", "AtlassianPS.Standards"],
       "groupName": "AtlassianPS.Standards",
       "automerge": false
